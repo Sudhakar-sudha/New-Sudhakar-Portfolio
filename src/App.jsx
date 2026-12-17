@@ -22,7 +22,6 @@ import Education from "./pages/Education";
 import Certificates from "./pages/Certificates";
 import Contact from "./pages/Contactus";
 import NotFound from "./components/NotFound";
-import LoveJourneyDashboard from "./ValentinesDay/AllDay";
 
 const IframePage = ({ src, title }) => (
   <iframe
@@ -76,8 +75,6 @@ function AppContent() {
           path="/"
           element={<Home onCharacterLoaded={handleCharacterLoaded} />}
         />
-
-        <Route path="/keeruma" element={<LoveJourneyDashboard />} />
 
         <Route path="/jsscrackers" element={<IframePage src="/JssCrackers/index.html" title="Jss Crackers" />} />
         <Route path="/calculator" element={<IframePage src="/Calculator/index.html" title="Calculator" />} />
