@@ -2,19 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Instagram, MessageCircle, Mail, Download } from 'lucide-react';
 import CharacterCanvas from '../components/CharacterCanvas';
+import { EASE } from '../lib/motion';
 
 const SOCIAL_LINKS = [
-    { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/sudhakar89/', color: 'hover:text-darkblue-500' },
-    { icon: Github, label: 'GitHub', href: 'https://github.com/Sudhakar-sudha', color: 'hover:text-black' },
-    { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/frds_call_me_sudha', color: 'hover:text-lightblue-500' },
-    { icon: MessageCircle, label: 'WhatsApp', href: 'https://wa.me/917092238804', color: 'hover:text-darkblue-700' },
-    { icon: Mail, label: 'Email', href: 'mailto:sudhakarsudha8672@gmail.com', color: 'hover:text-lightblue-400' },
+    { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/sudhakar89/', color: 'hover:text-royal' },
+    { icon: Github, label: 'GitHub', href: 'https://github.com/Sudhakar-sudha', color: 'hover:text-royal' },
+    { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/frds_call_me_sudha', color: 'hover:text-royal' },
+    { icon: MessageCircle, label: 'WhatsApp', href: 'https://wa.me/917092238804', color: 'hover:text-royal' },
+    { icon: Mail, label: 'Email', href: 'mailto:sudhakarsudha8672@gmail.com', color: 'hover:text-royal' },
 ];
 
 const fadeUp = (delay = 0) => ({
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    transition: { delay, duration: 0.7 },
+    transition: { delay, duration: 0.8, ease: EASE },
 });
 
 const ROLES = [
@@ -92,17 +93,14 @@ const Header = ({ onCharacterLoaded }) => (
                     href="https://localestartup.in"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mb-7 inline-flex items-center gap-2.5 rounded-full bg-gray-900/90 py-2 pl-3 pr-4 font-mono text-[11px]
-             font-medium uppercase tracking-[0.2em] text-gray-100 shadow-lg ring-1 ring-white/10 backdrop-blur
-             transition-transform duration-300 hover:-translate-y-0.5"
+                    className="mb-7 inline-flex items-center gap-2.5 rounded-full bg-navy py-2 pl-3 pr-4 font-mono text-[11px]
+             font-medium uppercase tracking-[0.2em] text-ivory
+             transition-colors duration-300 hover:bg-royal"
                 >
-                    <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lightblue-400 opacity-75" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-lightblue-400" />
-                    </span>
+                    <span className="inline-flex h-1.5 w-1.5 rounded-full bg-gold" />
                     Open to freelance
-                    <span className="text-gray-500">/</span>
-                    <span className="text-lightblue-300">2026</span>
+                    <span className="text-gray-400">/</span>
+                    <span className="text-gold">2026</span>
                 </motion.a>
 
                 {/* Name: letter by letter + hand-drawn underline */}
@@ -120,9 +118,9 @@ const Header = ({ onCharacterLoaded }) => (
                                 key={i}
                                 aria-hidden="true"
                                 className="inline-block"
-                                initial={{ opacity: 0, y: 40, rotate: 6 }}
-                                animate={{ opacity: 1, y: 0, rotate: 0 }}
-                                transition={{ delay: 0.3 + i * 0.06, type: 'spring', stiffness: 260, damping: 18 }}
+                                initial={{ opacity: 0, y: 28 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.3 + i * 0.04, duration: 0.8, ease: EASE }}
                             >
                                 {ch}
                             </motion.span>
@@ -133,21 +131,15 @@ const Header = ({ onCharacterLoaded }) => (
                             preserveAspectRatio="none"
                             className="absolute -bottom-2 left-0 h-3 w-full"
                         >
-                            <defs>
-                                <linearGradient id="ul" x1="0" x2="1">
-                                    <stop offset="0%" style={{ stopColor: 'var(--color-lightblue-500)' }} />
-                                    <stop offset="100%" style={{ stopColor: 'var(--color-darkblue-500)' }} />
-                                </linearGradient>
-                            </defs>
                             <motion.path
                                 d="M4 10 C 60 2, 120 14, 180 6 S 270 8, 296 5"
                                 fill="none"
-                                stroke="url(#ul)"
-                                strokeWidth="4"
+                                stroke="var(--color-gold)"
+                                strokeWidth="3"
                                 strokeLinecap="round"
                                 initial={{ pathLength: 0 }}
                                 animate={{ pathLength: 1 }}
-                                transition={{ delay: 1, duration: 0.9, ease: 'easeInOut' }}
+                                transition={{ delay: 0.9, duration: 1, ease: EASE }}
                             />
                         </svg>
                     </h1>
@@ -175,8 +167,8 @@ const Header = ({ onCharacterLoaded }) => (
                         {STACK.map((s) => (
                             <li
                                 key={s}
-                                className="rounded-md border border-gray-300/80 bg-white/70 px-2.5 py-1 font-mono text-xs
-                   font-medium text-gray-700 backdrop-blur transition-colors hover:border-lightblue-500 hover:text-darkblue-600"
+                                className="rounded-md border border-gray-300 bg-white px-2.5 py-1 font-mono text-xs
+                   font-medium text-gray-700 transition-colors hover:border-royal hover:text-royal"
                             >
                                 {s}
                             </li>
@@ -190,23 +182,13 @@ const Header = ({ onCharacterLoaded }) => (
                         href="/Resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="resume-btn group relative inline-flex items-center gap-2 overflow-hidden rounded-full
-               bg-gradient-to-r from-lightblue-500 via-darkblue-500 to-darkblue-700 px-7 py-3 text-base font-semibold
-               text-white shadow-lg shadow-darkblue-500/40 ring-1 ring-white/20
-               transition-shadow duration-300 hover:shadow-xl hover:shadow-darkblue-500/60
-               focus:outline-none focus-visible:ring-2 focus-visible:ring-lightblue-400 focus-visible:ring-offset-2
-               focus-visible:ring-offset-gray-100"
-                        whileHover={{ scale: 1.04, y: -2 }}
-                        whileTap={{ scale: 0.97 }}
-                        transition={{ type: 'spring', stiffness: 350, damping: 22 }}
+                        className="resume-btn group relative inline-flex items-center gap-2 rounded-full
+               bg-royal px-7 py-3 text-base font-semibold text-ivory
+               transition-colors duration-300 hover:bg-navy"
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ duration: 0.4, ease: EASE }}
                     >
-                        {/* Shine sweep */}
-                        <span
-                            aria-hidden="true"
-                            className="resume-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12
-                 bg-gradient-to-r from-transparent via-white/40 to-transparent"
-                        />
-
                         <Download className="relative z-10 h-5 w-5 transition-transform duration-300 group-hover:translate-y-0.5" />
                         <span className="relative z-10">Download Resume</span>
                     </motion.a>
@@ -225,9 +207,10 @@ const Header = ({ onCharacterLoaded }) => (
                             rel="noopener noreferrer"
                             aria-label={label}
                             className={`rounded-full border border-gray-300 bg-white p-2.5 text-gray-600
-                          shadow-sm transition-colors duration-300 sm:p-3 ${color}`}
-                            whileHover={{ scale: 1.15 }}
-                            whileTap={{ scale: 0.92 }}
+                          transition-colors duration-300 hover:border-royal sm:p-3 ${color}`}
+                            whileHover={{ y: -2 }}
+                            whileTap={{ scale: 0.95 }}
+                            transition={{ duration: 0.3, ease: EASE }}
                         >
                             <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                         </motion.a>

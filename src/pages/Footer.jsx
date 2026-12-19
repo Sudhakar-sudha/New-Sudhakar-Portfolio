@@ -1,10 +1,9 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import {
   Github,
   Linkedin,
   Mail,
   Instagram,
-  Globe,
   Phone,
   MapPin,
   MessageCircle,
@@ -17,43 +16,39 @@ import {
   Award,
 } from "lucide-react";
 
+const DotWave = lazy(() => import("../components/DotWave"));
+
 const Footer = () => {
   const socialLinks = [
     {
       icon: Github,
       href: "https://github.com/Sudhakar-sudha",
       label: "GitHub - Sudhakar",
-      color: "hover:text-white ",
+      color: "hover:text-gold",
     },
     {
       icon: Linkedin,
       href: "https://www.linkedin.com/in/sudhakar89/",
       label: "LinkedIn - Sudhakar",
-      color: "hover:text-lightblue-400 ",
+      color: "hover:text-gold",
     },
     {
       icon: MessageCircle,
-      href: "https://wa.me/7092238804",
+      href: "https://wa.me/917092238804",
       label: "WhatsApp - Sudhakar",
-      color: "hover:text-lightblue-300 ",
+      color: "hover:text-gold",
     },
     {
       icon: Mail,
       href: "mailto:sudhakarsudha8672@gmail.com",
       label: "Email Sudhakar",
-      color: "hover:text-lightblue-200 ",
+      color: "hover:text-gold",
     },
     {
       icon: Instagram,
       href: "https://www.instagram.com/frds_call_me_sudha",
       label: "Instagram - Sudhakar",
-      color: "hover:text-lightblue-500 ",
-    },
-    {
-      icon: Globe,
-      href: "https://sudhakar-portfolio.vercel.app",
-      label: "Portfolio - Sudhakar",
-      color: "hover:text-lightblue-100 ",
+      color: "hover:text-gold",
     },
   ];
 
@@ -69,44 +64,45 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative bg-gradient-to-b from-black via-gray-900 to-black text-gray-300 py-10 px-6 overflow-hidden border-t border-white/10">
-      {/* Glowing Background Effects */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-lightblue-500/10 blur-[160px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-darkblue-500/20 blur-[140px] rounded-full pointer-events-none"></div>
+    <footer className="relative bg-navy text-gray-300 pt-10 pb-24 sm:pb-10 px-6 overflow-hidden">
+      {/* Rolling dot field (Three.js) */}
+      <Suspense fallback={null}>
+        <DotWave color="#f7f6f2" opacity={0.14} size={1.8} />
+      </Suspense>
 
       {/* Main Footer Grid (left aligned on phone, same as before on laptop) */}
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 text-left">
         {/* Section 1 - About */}
         <div>
-          <h2 className="text-3xl font-extrabold bg-gradient-to-r from-lightblue-400 to-lightblue-200 bg-clip-text text-transparent mb-4">
+          <h2 className="text-3xl font-bold tracking-tight text-ivory mb-4">
             Sudhakar
           </h2>
           <p className="text-gray-400 leading-relaxed text-sm md:text-base">
-            Passionate <span className="text-lightblue-400 font-medium">Full Stack Developer</span> skilled in React, Node.js, and MERN Stack.
-            I craft responsive, performant, and interactive digital experiences
-            that bring ideas to life.
+            <span className="text-ivory font-medium">Full Stack Developer</span> from Sivakasi, building web and mobile
+            apps with React, React Native, Node.js and the MERN stack for startups,
+            local businesses and students.
           </p>
 
           <a
             href="mailto:sudhakarsudha8672@gmail.com"
-            className="mt-6 inline-block px-6 py-2 rounded-lg bg-gradient-to-r from-darkblue-500 to-lightblue-500 text-white text-sm font-medium hover:from-darkblue-600 hover:to-lightblue-400 hover:scale-105 transition-all shadow-md"
+            className="mt-6 inline-block px-6 py-2 rounded-lg border border-gold text-gold text-sm font-medium transition-colors duration-300 hover:bg-gold hover:text-navy"
           >
-            Let’s Collaborate ✨
+            Let’s work together
           </a>
         </div>
 
         {/* Section 2 - Quick Links */}
         <div>
-          <h4 className="text-lg font-semibold text-white mb-4">Quick Links</h4>
+          <h4 className="text-lg font-semibold text-ivory mb-4">Quick Links</h4>
           <ul className="space-y-3">
             {quickLinks.map((link, index) => (
               <li
                 key={index}
-                className="transition-transform duration-300 hover:translate-x-2"
+                className="transition-transform duration-500 ease-premium hover:translate-x-1"
               >
                 <a
                   href={link.href}
-                  className="flex items-center gap-2 text-gray-400 hover:text-lightblue-400 transition-all justify-start text-sm md:text-base"
+                  className="flex items-center gap-2 text-gray-400 hover:text-gold transition-colors justify-start text-sm md:text-base"
                 >
                   <link.icon className="w-4 h-4" />
                   {link.name}
@@ -118,27 +114,27 @@ const Footer = () => {
 
         {/* Section 3 - Contact & Social */}
         <div>
-          <h4 className="text-lg font-semibold text-white mb-4">Let’s Connect</h4>
+          <h4 className="text-lg font-semibold text-ivory mb-4">Let’s Connect</h4>
 
-          <div className="bg-white/5 border border-white/10 backdrop-blur-xl p-6 rounded-2xl shadow-lg">
+          <div className="border border-white/10 p-6 rounded-2xl">
             <div className="space-y-4 text-sm md:text-base">
 
               <div className="flex items-center gap-3 justify-start">
-                <MapPin className="text-lightblue-300 w-5 h-5 shrink-0" />
-                <p>Sivakasi , Virudhunagar , Tamil Nadu, India</p>
+                <MapPin className="text-gold w-5 h-5 shrink-0" />
+                <p>Sivakasi, Virudhunagar, Tamil Nadu, India</p>
               </div>
               <div className="flex items-center gap-3 justify-start">
-                <Phone className="text-lightblue-400 w-5 h-5 shrink-0" />
-                <a href="tel:+917092238804" className="hover:text-lightblue-400 transition">
+                <Phone className="text-gold w-5 h-5 shrink-0" />
+                <a href="tel:+917092238804" className="hover:text-gold transition">
                   +91 70922 38804
                 </a>
               </div>
 
               <div className="flex items-center gap-3 justify-start">
-                <Mail className="text-lightblue-500 w-5 h-5 shrink-0" />
+                <Mail className="text-gold w-5 h-5 shrink-0" />
                 <a
                   href="mailto:sudhakarsudha8672@gmail.com"
-                  className="hover:text-lightblue-400 transition break-words"
+                  className="min-w-0 hover:text-gold transition [overflow-wrap:anywhere]"
                 >
                   sudhakarsudha8672@gmail.com
                 </a>
@@ -162,19 +158,16 @@ const Footer = () => {
           group flex items-center justify-center
           w-full aspect-square max-w-[56px] mx-0 md:mx-auto
           rounded-xl
-          bg-white/5 border border-white/10
+          border border-white/10
           text-gray-300
           ${social.color}
-          transition-all duration-300 ease-in-out
-          hover:bg-white/10 hover:border-white/25
-          hover:-translate-y-1 hover:scale-105
+          transition-colors duration-300
+          hover:border-gold
           active:scale-95
-          focus-visible:outline-none
-          focus-visible:ring-2 focus-visible:ring-lightblue-400
         `}
                   >
                     <Icon
-                      className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:scale-110"
+                      className="w-5 h-5 sm:w-6 sm:h-6 "
                       strokeWidth={1.8}
                       aria-hidden="true"
                     />
@@ -190,9 +183,9 @@ const Footer = () => {
       <div className="w-full h-px bg-white/10 my-10"></div>
 
       {/* Bottom Note */}
-      <div className="text-center text-gray-500 text-sm px-4">
+      <div className="text-center text-gray-400 text-sm px-4">
         © {new Date().getFullYear()}{" "}
-        <span className="text-lightblue-400 font-medium">Sudhakar</span>. All rights
+        <span className="text-ivory font-medium">Sudhakar</span>. All rights
         reserved.
       </div>
     </footer>

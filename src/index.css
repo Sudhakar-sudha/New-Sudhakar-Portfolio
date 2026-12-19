@@ -1,36 +1,56 @@
 @import "tailwindcss";
 
+/* ==================================================================== */
+/* Navy & Ivory palette                                                 */
+/*                                                                      */
+/* The class names are unchanged (gray-*, lightblue-*, darkblue-*),     */
+/* so every section picks up the new colours without layout changes:    */
+/*   darkblue-*  -> deep navy family (text, primary accent)              */
+/*   lightblue-* -> warm ivory tints + muted gold (borders, small accents)*/
+/*   gray-*      -> warm neutral greys                                   */
+/* ==================================================================== */
 @theme {
-    /* White & black */
     --color-white: #ffffff;
-    --color-black: #000000;
+    --color-black: #0a1320;
 
-    /* Gray */
-    --color-gray-50: #f9fafb;
-    --color-gray-100: #f3f4f6;
-    --color-gray-200: #e5e7eb;
-    --color-gray-300: #d1d5db;
-    --color-gray-400: #9ca3af;
-    --color-gray-500: #6b7280;
-    --color-gray-600: #4b5563;
-    --color-gray-700: #374151;
-    --color-gray-800: #1f2937;
-    --color-gray-900: #111827;
+    /* Named palette (use these in new code) */
+    --color-ivory: #f7f6f2;      /* page background */
+    --color-plate: #efefef;      /* hero character background (matches the frames) */
+    --color-navy: #0f1b2d;       /* headings / main text */
+    --color-slate: #5e6775;      /* secondary text */
+    --color-line: #e4e1da;       /* borders, dividers */
+    --color-royal: #1e3a8a;      /* primary accent: buttons, links */
+    --color-gold: #b8913a;       /* highlight: 1–2 small details only */
 
-    /* Light blue */
-    --color-lightblue-50: #f0f9ff;
-    --color-lightblue-100: #e0f2fe;
-    --color-lightblue-200: #bae6fd;
-    --color-lightblue-300: #7dd3fc;
-    --color-lightblue-400: #38bdf8;
-    --color-lightblue-500: #0ea5e9;
+    /* Warm neutral greys */
+    --color-gray-50: #faf9f6;
+    --color-gray-100: #efefef;
+    --color-gray-200: #e4e1da;
+    --color-gray-300: #d3cfc6;
+    --color-gray-400: #a4a29c;
+    --color-gray-500: #6f737b;
+    --color-gray-600: #5e6775;
+    --color-gray-700: #3e4654;
+    --color-gray-800: #232b38;
+    --color-gray-900: #0f1b2d;
 
-    /* Dark blue */
-    --color-darkblue-500: #1d4ed8;
-    --color-darkblue-600: #1e40af;
-    --color-darkblue-700: #1e3a8a;
-    --color-darkblue-800: #001d3d;
-    --color-darkblue-900: #000814;
+    /* (was light blue) -> ivory tints and muted gold */
+    --color-lightblue-50: #f1eee6;
+    --color-lightblue-100: #e8e4da;
+    --color-lightblue-200: #dcd6c8;
+    --color-lightblue-300: #c9c1ae;
+    --color-lightblue-400: #b8913a;
+    --color-lightblue-500: #8a6a22;
+
+    /* (was dark blue) -> deep navy family */
+    --color-darkblue-500: #1e3a8a;
+    --color-darkblue-600: #172f6f;
+    --color-darkblue-700: #2a3a55;
+    --color-darkblue-800: #0f1b2d;
+    --color-darkblue-900: #0a1320;
+
+    /* One easing curve for the whole site */
+    --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -43,13 +63,16 @@ body {
     margin: 0;
     max-width: 100%;
     overflow-x: hidden;
-    background-color: var(--color-white);
-    color: var(--color-gray-900);
+    background-color: var(--color-ivory);
+    color: var(--color-navy);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-    background-color: var(--color-lightblue-200);
-    color: var(--color-darkblue-800);
+    background-color: var(--color-royal);
+    color: var(--color-ivory);
 }
 
 @supports (overflow-x: clip) {
@@ -60,75 +83,53 @@ body {
     }
 }
 
-/* Resume button: soft shine sweep every few seconds */
-@keyframes resume-shine {
-    0% {
-        transform: translateX(0) skewX(-12deg);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 1;
-    }
-
-    40% {
-        transform: translateX(450%) skewX(-12deg);
-        opacity: 0;
-    }
-
-    100% {
-        transform: translateX(450%) skewX(-12deg);
-        opacity: 0;
-    }
+/* Keyboard focus: one consistent ring */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-royal);
+    outline-offset: 3px;
 }
 
+/* ==================================================================== */
+/* Lenis smooth scroll                                                  */
+/* ==================================================================== */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+    pointer-events: none;
+}
+
+/* ==================================================================== */
+/* Toned-down legacy effects                                            */
+/* (kept as class names so old markup still works)                      */
+/* ==================================================================== */
+
+/* Was a shine sweep on buttons: removed. */
 .resume-shine {
-    animation: resume-shine 4s ease-in-out infinite;
+    display: none;
 }
 
-/* Respect users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    .resume-shine {
-        animation: none;
-    }
-}
-
-@keyframes gradient-flow {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    100% {
-        background-position: 200% 50%;
-    }
-}
-
-/* Badge border (light blue and dark blue only) */
+/* Was an animated gradient border: now a quiet solid line. */
 .badge-border {
-    background-image: linear-gradient(90deg,
-            var(--color-lightblue-400),
-            var(--color-darkblue-500),
-            var(--color-lightblue-300),
-            var(--color-lightblue-400));
-    background-size: 200% 100%;
-    animation: gradient-flow 4s linear infinite;
+    background: var(--color-line);
 }
 
-/* Name: slow flowing gradient (dark blue to light blue) */
+/* Was a flowing gradient on the name: now solid navy. */
 .name-gradient {
-    background-image: linear-gradient(90deg,
-            var(--color-darkblue-500),
-            var(--color-lightblue-500),
-            var(--color-darkblue-700),
-            var(--color-darkblue-500));
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: gradient-flow 6s linear infinite;
+    color: var(--color-navy);
 }
 
-/* Role line grows in */
+/* Role line grows in once */
 @keyframes line-grow {
     from {
         transform: scaleX(0);
@@ -141,14 +142,21 @@ body {
 
 .role-line {
     transform-origin: left;
-    animation: line-grow 0.8s ease-out 0.6s both;
+    animation: line-grow 0.8s var(--ease-premium) 0.6s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-    .badge-border,
-    .name-gradient,
     .role-line {
         animation: none;
     }
+}
+
+/* Headings use Manrope for a little more character; body text stays Inter.
+   Kept in the base layer so Tailwind classes (tracking-*, font-*) still win. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
 }

@@ -22,6 +22,8 @@ import Education from "./pages/Education";
 import Certificates from "./pages/Certificates";
 import Contact from "./pages/Contactus";
 import NotFound from "./components/NotFound";
+import ScrollExtras from "./components/ScrollExtras";
+import { startSmoothScroll, pauseScroll } from "./lib/smoothScroll";
 
 const IframePage = ({ src, title }) => (
   <iframe
@@ -34,6 +36,7 @@ const IframePage = ({ src, title }) => (
 const Home = ({ onCharacterLoaded }) => (
   <>
     <Navbar />
+    <ScrollExtras />
     <Header onCharacterLoaded={onCharacterLoaded} />
     <ExperienceHero />
     <Aboutus />
@@ -56,6 +59,14 @@ function AppContent() {
 
   const handleCharacterLoaded = useCallback(() => setCanvasReady(true), []);
   const handleLoaderComplete = useCallback(() => setIsLoading(false), []);
+
+  // Smooth scrolling for the whole site
+  useEffect(() => startSmoothScroll(), []);
+
+  // No scrolling behind the loader
+  useEffect(() => {
+    pauseScroll(isLoading);
+  }, [isLoading]);
 
   // Failsafe: slow network na kooda loader stuck aagama irukka
   useEffect(() => {

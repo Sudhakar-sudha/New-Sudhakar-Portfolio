@@ -50,7 +50,6 @@ const CIRCUMFERENCE = 2 * Math.PI * CORE_RADIUS;
 const Loader = ({ onComplete, duration = 3.2 }) => {
   const rootRef = useRef(null);
   const sceneRef = useRef(null);
-  const glowRef = useRef(null);
   const percentRef = useRef(null);
   const arcRef = useRef(null);
   const statusRef = useRef(null);
@@ -88,7 +87,6 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
 
     const ctx = gsap.context(() => {
       const scene = sceneRef.current;
-      const glow = glowRef.current;
 
       // ---------- Exit sequence (runs once) ----------
       const exit = () => {
@@ -142,13 +140,13 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
         opacity: 0,
         duration: reduceMotion ? 0 : 0.9,
         stagger: 0.12,
-        ease: "back.out(1.4)",
+        ease: "power3.out",
       });
       gsap.from(".core", {
         scale: 0.6,
         opacity: 0,
         duration: reduceMotion ? 0 : 0.7,
-        ease: "back.out(1.6)",
+        ease: "power3.out",
       });
 
       if (reduceMotion) return;
@@ -177,22 +175,9 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
       });
       spinnersRef.current = spinners;
 
-      // ---------- Core halo pulse ----------
-      gsap.to(".core-halo", {
-        scale: 1.35,
-        opacity: 0.15,
-        duration: 1.4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-
-      // ---------- Cursor reactivity ----------
-      gsap.set(glow, { xPercent: -50, yPercent: -50 });
+      // ---------- Cursor reactivity (gentle tilt) ----------
       gsap.set(scene, { transformPerspective: 900 });
 
-      const glowX = gsap.quickTo(glow, "x", { duration: 0.9, ease: "power3" });
-      const glowY = gsap.quickTo(glow, "y", { duration: 0.9, ease: "power3" });
       const tiltX = gsap.quickTo(scene, "rotationX", {
         duration: 1,
         ease: "power3",
@@ -205,10 +190,8 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
       const onMove = (e) => {
         const nx = e.clientX / window.innerWidth - 0.5;
         const ny = e.clientY / window.innerHeight - 0.5;
-        glowX(e.clientX - window.innerWidth / 2);
-        glowY(e.clientY - window.innerHeight / 2);
-        tiltY(nx * 18);
-        tiltX(-ny * 18);
+        tiltY(nx * 8);
+        tiltX(-ny * 8);
       };
       window.addEventListener("pointermove", onMove);
 
@@ -254,29 +237,19 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
       role="status"
       aria-live="polite"
       aria-label="Loading"
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-white text-darkblue-800"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-ivory text-darkblue-800"
       style={{
         backgroundImage:
-          "radial-gradient(rgba(125,211,252,0.35) 1px, transparent 1px)",
+          "radial-gradient(rgba(15,27,45,0.08) 1px, transparent 1px)",
         backgroundSize: "28px 28px",
       }}
     >
-      {/* Cursor-following glow */}
-      <div
-        ref={glowRef}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] rounded-full blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(14,165,233,0.25), rgba(255,255,255,0) 65%)",
-        }}
-      />
-
       {/* Orbit scene */}
       <div ref={sceneRef} className="relative h-[320px] w-[320px]">
         {RINGS.map((ring) => (
           <div
             key={ring.size}
-            className="ring absolute left-1/2 top-1/2 rounded-full border border-lightblue-300/60"
+            className="ring absolute left-1/2 top-1/2 rounded-full border border-line"
             data-dir={ring.dir}
             data-duration={ring.duration}
             style={{
@@ -306,7 +279,7 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
                       onPointerLeave={handleLeave}
                       onFocus={() => handleEnter(node.name)}
                       onBlur={handleLeave}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-lightblue-300 bg-white text-[11px] font-semibold text-darkblue-700 shadow-[0_0_14px_rgba(14,165,233,0.35)] transition-transform duration-200 hover:scale-125 focus-visible:scale-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lightblue-400"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-[11px] font-semibold text-darkblue-700 transition-[transform,border-color] duration-300 hover:scale-110 hover:border-royal focus-visible:scale-110"
                     >
                       {node.label}
                     </button>
@@ -322,15 +295,8 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
           type="button"
           aria-label="Skip intro"
           onClick={() => progressRef.current?.timeScale(6)}
-          className="core absolute left-1/2 top-1/2 -ml-[52px] -mt-[52px] flex h-[104px] w-[104px] items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lightblue-400"
+          className="core absolute left-1/2 top-1/2 -ml-[52px] -mt-[52px] flex h-[104px] w-[104px] items-center justify-center rounded-full "
         >
-          <span
-            className="core-halo absolute inset-0 rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(56,189,248,0.45), rgba(56,189,248,0) 70%)",
-            }}
-          />
           <svg
             className="absolute inset-0 -rotate-90"
             viewBox="0 0 104 104"
@@ -341,7 +307,7 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
               cy="52"
               r={CORE_RADIUS}
               fill="#ffffff"
-              stroke="rgba(186,230,253,0.9)"
+              stroke="var(--color-line)"
               strokeWidth="4"
             />
             <circle
@@ -350,12 +316,11 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
               cy="52"
               r={CORE_RADIUS}
               fill="none"
-              stroke="#1d4ed8"
+              stroke="var(--color-royal)"
               strokeWidth="4"
               strokeLinecap="round"
               strokeDasharray={CIRCUMFERENCE}
               strokeDashoffset={CIRCUMFERENCE}
-              style={{ filter: "drop-shadow(0 0 6px rgba(29,78,216,0.5))" }}
             />
           </svg>
           <span className="relative flex items-baseline text-darkblue-800">
@@ -365,7 +330,7 @@ const Loader = ({ onComplete, duration = 3.2 }) => {
             >
               0
             </span>
-            <span className="ml-0.5 text-sm text-lightblue-500">%</span>
+            <span className="ml-0.5 text-sm text-gold">%</span>
           </span>
         </button>
       </div>

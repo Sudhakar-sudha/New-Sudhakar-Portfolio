@@ -1,11 +1,9 @@
 import React from "react";
 import {
   motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
   useReducedMotion,
 } from "framer-motion";
+import { EASE } from "../lib/motion";
 import { Globe } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
@@ -97,74 +95,17 @@ const projects = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Light background (white base + soft blue glow blobs)                */
-/* ------------------------------------------------------------------ */
-
-const BLOBS = [
-  { pos: "-right-24 top-[0%] h-60 w-60 sm:h-96 sm:w-96", color: "bg-lightblue-300/40", depth: -90, drift: 28, time: 10 },
-  { pos: "-left-24 top-[18%] h-56 w-56 sm:h-80 sm:w-80", color: "bg-lightblue-200/60", depth: 120, drift: -34, time: 11 },
-  { pos: "right-[12%] top-[42%] h-52 w-52 sm:h-80 sm:w-80", color: "bg-darkblue-500/20", depth: -140, drift: 36, time: 12 },
-  { pos: "-left-20 top-[62%] h-60 w-60 sm:h-96 sm:w-96", color: "bg-lightblue-300/50", depth: 90, drift: -26, time: 9.5 },
-  { pos: "-right-16 top-[82%] h-56 w-56 sm:h-80 sm:w-80", color: "bg-lightblue-200/60", depth: -110, drift: 30, time: 13 },
-];
-
-function Blob({ pos, color, depth, drift, time, mx, my, reduce }) {
-  const x = useTransform(mx, (v) => v * depth);
-  const y = useTransform(my, (v) => v * depth);
-
-  return (
-    <motion.div
-      aria-hidden="true"
-      style={reduce ? undefined : { x, y }}
-      className={`pointer-events-none absolute ${pos}`}
-    >
-      <motion.div
-        className={`h-full w-full rounded-full blur-3xl ${color}`}
-        animate={reduce ? undefined : { y: [0, drift, 0], scale: [1, 1.12, 1] }}
-        transition={{ duration: time, repeat: Infinity, ease: "easeInOut" }}
-      />
-    </motion.div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Component                                                           */
 /* ------------------------------------------------------------------ */
 
 const Projects = () => {
   const reduce = useReducedMotion();
 
-  // pointer parallax for blobs
-  const mxRaw = useMotionValue(0);
-  const myRaw = useMotionValue(0);
-  const mx = useSpring(mxRaw, { stiffness: 40, damping: 18 });
-  const my = useSpring(myRaw, { stiffness: 40, damping: 18 });
 
-  // pointer spotlight (px inside section)
-  const spotXRaw = useMotionValue(300);
-  const spotYRaw = useMotionValue(300);
-  const spotX = useSpring(spotXRaw, { stiffness: 90, damping: 22 });
-  const spotY = useSpring(spotYRaw, { stiffness: 90, damping: 22 });
-
-  const handleMove = (e) => {
-    if (reduce) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mxRaw.set(e.clientX / window.innerWidth - 0.5);
-    myRaw.set(e.clientY / window.innerHeight - 0.5);
-    spotXRaw.set(e.clientX - rect.left);
-    spotYRaw.set(e.clientY - rect.top);
-  };
-
-  const handleLeave = () => {
-    mxRaw.set(0);
-    myRaw.set(0);
-  };
 
   return (
     <section
       id="projects"
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
       className="relative isolate overflow-hidden px-6 pb-20 pt-10 text-gray-900 md:px-12"
     >
       <div className="relative z-10">
@@ -176,6 +117,9 @@ const Projects = () => {
           transition={{ duration: 0.8 }}
           className="mb-14 text-center"
         >
+          <p className="mb-4 flex items-center justify-center gap-3 font-mono text-xs font-medium tracking-[0.3em] text-gold" aria-hidden="true">
+            <span className="h-px w-8 bg-gold/50" />03<span className="h-px w-8 bg-gold/50" />
+          </p>
           <h2 className="inline-block text-4xl font-extrabold text-darkblue-800 sm:text-5xl">
             Projects
           </h2>
@@ -184,7 +128,7 @@ const Projects = () => {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="mx-auto mt-3 h-1 w-20 origin-center rounded-full bg-gradient-to-r from-darkblue-500 to-lightblue-400"
+            className="mx-auto mt-3 h-1 w-20 origin-center rounded-full bg-gold"
           />
           <p className="mt-4 text-lg text-gray-600">
             Things I have built for real users, clients, and college work.
@@ -199,26 +143,32 @@ const Projects = () => {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={reduce ? undefined : { y: -6 }}
-              transition={{ duration: 0.6, delay: (index % 3) * 0.12, ease: "easeOut" }}
+              transition={{ duration: 0.6, delay: (index % 3) * 0.12, ease: EASE }}
               viewport={{ once: true, amount: 0.15 }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md shadow-gray-200/70 transition-[border-color,box-shadow] duration-300 hover:border-lightblue-400 hover:shadow-xl hover:shadow-lightblue-500/20"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-colors duration-300 hover:border-lightblue-300"
             >
-              {/* Project Image */}
-              <div className="relative h-48 overflow-hidden bg-gray-100">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-darkblue-800/30 via-transparent to-transparent" />
+              {/* Project Image in a simple browser frame */}
+              <div className="border-b border-gray-200 bg-gray-50">
+                <div className="flex h-7 items-center gap-1.5 px-3" aria-hidden="true">
+                  <span className="h-2 w-2 rounded-full bg-gray-300" />
+                  <span className="h-2 w-2 rounded-full bg-gray-300" />
+                  <span className="h-2 w-2 rounded-full bg-gray-300" />
+                </div>
+                <div className="relative h-44 overflow-hidden bg-gray-100">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-premium group-hover:scale-[1.03]"
+                  />
+                </div>
               </div>
 
               {/* Project Details */}
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
                   <h3 className="mb-2 text-2xl font-semibold text-darkblue-800">{project.title}</h3>
-                  <p className="mb-4 text-justify text-sm leading-relaxed text-gray-600">
+                  <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-gray-600" title={project.description}>
                     {project.description}
                   </p>
 
@@ -227,10 +177,10 @@ const Projects = () => {
                     {project.tech.map((tech, i) => (
                       <motion.span
                         key={tech}
-                        initial={reduce ? false : { opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
+                        initial={reduce ? false : { opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
-                        transition={{ delay: 0.3 + i * 0.08 }}
+                        transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease: EASE }}
                         className="rounded-full border border-lightblue-200 bg-lightblue-50 px-3 py-1 text-xs font-medium text-darkblue-600"
                       >
                         {tech}
@@ -244,11 +194,11 @@ const Projects = () => {
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/btn mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-darkblue-800 px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-darkblue-500 hover:shadow-lg hover:shadow-darkblue-500/30"
+                  className="group/btn mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-medium text-ivory transition-colors duration-300 hover:bg-royal"
                 >
                   <Globe
                     size={18}
-                    className="transition-transform duration-300 group-hover/btn:rotate-12 group-hover/btn:scale-110"
+                    className="transition-transform duration-300 group-hover/btn:-translate-y-0.5"
                   />
                   <span>View Live</span>
                 </a>

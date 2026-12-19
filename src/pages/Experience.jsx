@@ -1,12 +1,11 @@
 import React, { useRef } from "react";
 import {
   motion,
-  useMotionValue,
   useSpring,
-  useTransform,
   useScroll,
   useReducedMotion,
 } from "framer-motion";
+import { EASE } from "../lib/motion";
 import { Briefcase, Code, Laptop, GraduationCap } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
@@ -66,17 +65,6 @@ const Experience = () => {
   const reduce = useReducedMotion();
   const timelineRef = useRef(null);
 
-  // pointer parallax for blobs
-  const mxRaw = useMotionValue(0);
-  const myRaw = useMotionValue(0);
-  const mx = useSpring(mxRaw, { stiffness: 40, damping: 18 });
-  const my = useSpring(myRaw, { stiffness: 40, damping: 18 });
-
-  // pointer spotlight (px inside section)
-  const spotXRaw = useMotionValue(300);
-  const spotYRaw = useMotionValue(300);
-  const spotX = useSpring(spotXRaw, { stiffness: 90, damping: 22 });
-  const spotY = useSpring(spotYRaw, { stiffness: 90, damping: 22 });
 
   // timeline fills as you scroll
   const { scrollYProgress } = useScroll({
@@ -85,25 +73,10 @@ const Experience = () => {
   });
   const fill = useSpring(scrollYProgress, { stiffness: 80, damping: 24 });
 
-  const handleMove = (e) => {
-    if (reduce) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mxRaw.set(e.clientX / window.innerWidth - 0.5);
-    myRaw.set(e.clientY / window.innerHeight - 0.5);
-    spotXRaw.set(e.clientX - rect.left);
-    spotYRaw.set(e.clientY - rect.top);
-  };
-
-  const handleLeave = () => {
-    mxRaw.set(0);
-    myRaw.set(0);
-  };
 
   return (
     <section
       id="experience"
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
       className="relative isolate overflow-hidden py-10 text-gray-900"
     >
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
@@ -115,6 +88,9 @@ const Experience = () => {
           transition={{ duration: 0.8 }}
           className="mx-auto mb-12 max-w-2xl text-center sm:mb-16"
         >
+          <p className="mb-4 flex items-center justify-center gap-3 font-mono text-xs font-medium tracking-[0.3em] text-gold" aria-hidden="true">
+            <span className="h-px w-8 bg-gold/50" />02<span className="h-px w-8 bg-gold/50" />
+          </p>
           <h2 className="inline-block text-4xl font-extrabold text-darkblue-800 sm:text-5xl">
             Experience
           </h2>
@@ -123,7 +99,7 @@ const Experience = () => {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="mx-auto mt-3 h-1 w-20 origin-center rounded-full bg-gradient-to-r from-darkblue-500 to-lightblue-400"
+            className="mx-auto mt-3 h-1 w-20 origin-center rounded-full bg-gold"
           />
           <p className="mt-4 text-base leading-relaxed text-gray-600 sm:text-lg">
             From internship projects to building products for real clients and mentoring students.
@@ -135,14 +111,14 @@ const Experience = () => {
           {/* base line */}
           <span
             aria-hidden="true"
-            className="absolute bottom-0 left-6 top-0 w-px -translate-x-1/2 bg-gray-200 md:left-1/2"
+            className="absolute bottom-0 left-2 top-0 w-px sm:left-6 -translate-x-1/2 bg-gray-200 md:left-1/2"
           />
           {/* progress line (fills while scrolling) */}
-          <div className="absolute bottom-0 left-6 top-0 w-0.5 -translate-x-1/2 md:left-1/2">
+          <div className="absolute bottom-0 left-2 top-0 w-0.5 sm:left-6 -translate-x-1/2 md:left-1/2">
             <motion.div
               aria-hidden="true"
               style={{ scaleY: reduce ? 1 : fill }}
-              className="h-full w-full origin-top rounded-full bg-gradient-to-b from-lightblue-400 via-lightblue-500 to-darkblue-600 shadow-[0_0_10px_rgba(14,165,233,0.5)]"
+              className="h-full w-full origin-top rounded-full bg-royal"
             />
           </div>
 
@@ -158,20 +134,17 @@ const Experience = () => {
                   initial={{ opacity: 0, x: isLeft ? -100 : 100 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
-                  className="relative pl-14 md:grid md:grid-cols-2 md:pl-0"
+                  transition={{ duration: 0.8, ease: EASE }}
+                  className="relative pl-8 sm:pl-14 md:grid md:grid-cols-2 md:pl-0"
                 >
                   {/* Dot */}
-                  <span className="absolute left-6 top-7 z-10 -translate-x-1/2 md:left-1/2">
-                    {exp.current && !reduce && (
-                      <span className="absolute inset-0 animate-ping rounded-full bg-lightblue-400/60" />
-                    )}
+                  <span className="absolute left-2 top-7 z-10 sm:left-6 -translate-x-1/2 md:left-1/2">
                     <motion.span
                       initial={reduce ? false : { scale: 0 }}
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true }}
-                      transition={{ type: "spring", stiffness: 300, damping: 15, delay: 0.3 }}
-                      className="relative block h-4 w-4 rounded-full border-[3px] border-white bg-darkblue-500 shadow-[0_0_12px_rgba(29,78,216,0.6)]"
+                      transition={{ duration: 0.6, ease: EASE, delay: 0.3 }}
+                      className="relative block h-4 w-4 rounded-full border-[3px] border-white bg-darkblue-500"
                     />
                   </span>
 
@@ -182,15 +155,15 @@ const Experience = () => {
                     }
                   >
                     <article
-                      className={`group rounded-2xl border border-gray-200 bg-white p-5 shadow-md shadow-gray-200/70 transition-all duration-300
-                                  hover:-translate-y-1 hover:border-lightblue-400 hover:shadow-xl hover:shadow-lightblue-500/20 sm:p-6
+                      className={`group rounded-2xl border border-gray-200 bg-white p-5 transition-all duration-300
+                                  hover:border-lightblue-300 sm:p-6
                                   ${isLeft ? "md:text-right" : "md:text-left"}`}
                     >
                       <div
                         className={`mb-3 flex items-center gap-3 ${isLeft ? "md:flex-row-reverse" : ""}`}
                       >
                         <span
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 ${exp.tone}`}
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ${exp.tone}`}
                         >
                           <Icon size={24} />
                         </span>
@@ -207,7 +180,7 @@ const Experience = () => {
                         }`}
                       >
                         {exp.current && (
-                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lightblue-500" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                         )}
                         {exp.duration}
                       </p>

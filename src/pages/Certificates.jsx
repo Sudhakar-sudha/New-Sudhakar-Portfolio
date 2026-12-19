@@ -1,11 +1,9 @@
 import React from "react";
 import {
   motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
   useReducedMotion,
 } from "framer-motion";
+import { EASE } from "../lib/motion";
 import { Award, ExternalLink, Calendar } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
@@ -70,73 +68,17 @@ const certificates = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Light background (white base + soft blue glow blobs)                */
-/* ------------------------------------------------------------------ */
-
-const BLOBS = [
-  { pos: "-left-24 top-[0%] h-60 w-60 sm:h-96 sm:w-96", color: "bg-lightblue-300/40", depth: -90, drift: 28, time: 10 },
-  { pos: "-right-24 top-[22%] h-56 w-56 sm:h-80 sm:w-80", color: "bg-lightblue-200/60", depth: 120, drift: -34, time: 11 },
-  { pos: "left-[14%] top-[50%] h-52 w-52 sm:h-80 sm:w-80", color: "bg-darkblue-500/20", depth: -140, drift: 36, time: 12 },
-  { pos: "-right-20 top-[75%] h-60 w-60 sm:h-96 sm:w-96", color: "bg-lightblue-300/50", depth: 90, drift: -26, time: 9.5 },
-];
-
-function Blob({ pos, color, depth, drift, time, mx, my, reduce }) {
-  const x = useTransform(mx, (v) => v * depth);
-  const y = useTransform(my, (v) => v * depth);
-
-  return (
-    <motion.div
-      aria-hidden="true"
-      style={reduce ? undefined : { x, y }}
-      className={`pointer-events-none absolute ${pos}`}
-    >
-      <motion.div
-        className={`h-full w-full rounded-full blur-3xl ${color}`}
-        animate={reduce ? undefined : { y: [0, drift, 0], scale: [1, 1.12, 1] }}
-        transition={{ duration: time, repeat: Infinity, ease: "easeInOut" }}
-      />
-    </motion.div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Component                                                           */
 /* ------------------------------------------------------------------ */
 
 const Certificates = () => {
   const reduce = useReducedMotion();
 
-  // pointer parallax for blobs
-  const mxRaw = useMotionValue(0);
-  const myRaw = useMotionValue(0);
-  const mx = useSpring(mxRaw, { stiffness: 40, damping: 18 });
-  const my = useSpring(myRaw, { stiffness: 40, damping: 18 });
 
-  // pointer spotlight (px inside section)
-  const spotXRaw = useMotionValue(300);
-  const spotYRaw = useMotionValue(300);
-  const spotX = useSpring(spotXRaw, { stiffness: 90, damping: 22 });
-  const spotY = useSpring(spotYRaw, { stiffness: 90, damping: 22 });
-
-  const handleMove = (e) => {
-    if (reduce) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mxRaw.set(e.clientX / window.innerWidth - 0.5);
-    myRaw.set(e.clientY / window.innerHeight - 0.5);
-    spotXRaw.set(e.clientX - rect.left);
-    spotYRaw.set(e.clientY - rect.top);
-  };
-
-  const handleLeave = () => {
-    mxRaw.set(0);
-    myRaw.set(0);
-  };
 
   return (
     <section
       id="certificates"
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
       className="relative isolate overflow-hidden px-4 pb-20 pt-10 text-gray-900 sm:px-6"
     >
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -148,6 +90,9 @@ const Certificates = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
+          <p className="mb-4 flex items-center justify-center gap-3 font-mono text-xs font-medium tracking-[0.3em] text-gold" aria-hidden="true">
+            <span className="h-px w-8 bg-gold/50" />06<span className="h-px w-8 bg-gold/50" />
+          </p>
           <h2 className="inline-block text-4xl font-extrabold text-darkblue-800 sm:text-5xl">
             Certificates &amp; Achievements
           </h2>
@@ -156,7 +101,7 @@ const Certificates = () => {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="mx-auto mt-3 h-1 w-24 origin-center rounded-full bg-gradient-to-r from-darkblue-500 to-lightblue-400"
+            className="mx-auto mt-3 h-1 w-24 origin-center rounded-full bg-gold"
           />
           <p className="mt-4 text-lg text-gray-600">
             Courses and diplomas I have completed to build my skills.
@@ -171,9 +116,9 @@ const Certificates = () => {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={reduce ? undefined : { y: -6 }}
-              transition={{ duration: 0.6, delay: (index % 3) * 0.12, ease: "easeOut" }}
+              transition={{ duration: 0.6, delay: (index % 3) * 0.12, ease: EASE }}
               viewport={{ once: true, amount: 0.15 }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md shadow-gray-200/70 transition-[border-color,box-shadow] duration-300 hover:border-lightblue-400 hover:shadow-xl hover:shadow-lightblue-500/20"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-colors duration-300 hover:border-lightblue-300"
             >
               {/* Certificate Image (opens the certificate) */}
               <a
@@ -187,9 +132,9 @@ const Certificates = () => {
                   src={cert.image}
                   alt={`${cert.title} certificate`}
                   loading="lazy"
-                  className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-contain p-2 transition-transform duration-700 ease-premium group-hover:scale-[1.03]"
                 />
-                <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg border border-lightblue-100 bg-white/90 shadow-sm backdrop-blur-sm">
+                <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white">
                   <Award className="h-5 w-5 text-darkblue-500" />
                 </span>
               </a>
@@ -214,9 +159,8 @@ const Certificates = () => {
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={reduce ? undefined : { scale: 1.03 }}
-                  whileTap={reduce ? undefined : { scale: 0.97 }}
-                  className="group/btn mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-darkblue-800 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-darkblue-500 hover:shadow-lg hover:shadow-darkblue-500/30"
+                  whileTap={reduce ? undefined : { scale: 0.98 }}
+                  className="group/btn mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-medium text-ivory transition-colors duration-300 hover:bg-royal"
                 >
                   <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   <span>View Certificate</span>

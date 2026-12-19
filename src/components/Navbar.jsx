@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
     Home, User, Briefcase, Folder, Code, BookOpen, Award, Mail, Menu, X,
 } from 'lucide-react';
+import { scrollToElement, pauseScroll } from '../lib/smoothScroll';
 
 const NAV_LINKS = [
     { name: 'Home', href: 'home', icon: Home },
@@ -30,9 +31,15 @@ export default function Navbar() {
         clickLock.current = true;
         setTimeout(() => { clickLock.current = false; }, 900);
 
-        el.scrollIntoView({ behavior: 'smooth' });
+        scrollToElement(el);
         setIsOpen(false);
     };
+
+    // Freeze page scrolling while the mobile drawer is open
+    useEffect(() => {
+        pauseScroll(isOpen);
+        return () => pauseScroll(false);
+    }, [isOpen]);
 
     // Navbar background + scroll-spy (single, reliable scroll listener)
     useEffect(() => {
@@ -103,7 +110,7 @@ export default function Navbar() {
         <>
             <nav
                 className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled
-                    ? 'bg-black/90 text-white shadow-lg backdrop-blur'
+                    ? 'bg-navy text-ivory'
                     : 'bg-transparent text-gray-900'
                     }`}
             >
@@ -116,16 +123,16 @@ export default function Navbar() {
                     >
 
                         <div className="flex items-center space-x-2 cursor-pointer group">
-                            <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-2xl 
-                            bg-gradient-to-r from-[#004aad]  to-[#cb6ce6]
-                            transition-all duration-500 group-hover:scale-110 group-hover:rotate-12">
+                            <div className="w-10 h-10 rounded-lg flex items-center justify-center text-ivory font-bold text-2xl 
+                            bg-royal ring-1 ring-white/10
+                            transition-colors duration-500 group-hover:bg-gold group-hover:text-navy">
                                 S
                             </div>
                         </div>
                     </button>
 
                     {/* Desktop menu */}
-                    <div className="hidden items-center gap-6 xl:flex">
+                    <div className="hidden items-center gap-5 lg:flex xl:gap-6">
                         {NAV_LINKS.map(({ name, href, icon: Icon }) => {
                             const isActive = active === href;
                             return (
@@ -138,7 +145,7 @@ export default function Navbar() {
                                         : `${textIdle} after:w-0 ${textHover} hover:after:w-full`
                                         }`}
                                 >
-                                    <Icon className="h-4 w-4" />
+                                    <Icon className="hidden h-4 w-4 xl:block" />
                                     <span>{name}</span>
                                 </button>
                             );
@@ -150,7 +157,7 @@ export default function Navbar() {
                         onClick={() => setIsOpen(true)}
                         aria-label="Open menu"
                         aria-expanded={isOpen}
-                        className={`transition-colors hover:text-lightblue-500 xl:hidden ${scrolled ? 'text-white' : 'text-gray-900'
+                        className={`-mr-2 p-2 transition-colors hover:text-lightblue-500 lg:hidden ${scrolled ? 'text-white' : 'text-gray-900'
                             }`}
                     >
                         <Menu size={28} />
@@ -161,32 +168,32 @@ export default function Navbar() {
             {/* Drawer + backdrop live OUTSIDE <nav> (backdrop-blur would trap `fixed` children) */}
             <div
                 onClick={() => setIsOpen(false)}
-                className={`fixed inset-0 z-[55] bg-black/60 transition-opacity duration-300 xl:hidden ${isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+                className={`fixed inset-0 z-[55] bg-black/60 transition-opacity duration-300 lg:hidden ${isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
                     }`}
             />
 
             <aside
                 aria-hidden={!isOpen}
-                className={`fixed right-0 top-0 z-[60] flex h-dvh w-72 max-w-[85vw] flex-col bg-black p-5 text-white
-                    shadow-2xl transition-transform duration-300 xl:hidden ${isOpen ? 'translate-x-0' : 'invisible translate-x-full'
+                className={`fixed right-0 top-0 z-[60] flex h-dvh w-72 max-w-[85vw] flex-col border-l border-white/10 bg-navy p-5 text-ivory
+                    transition-transform duration-500 ease-premium lg:hidden ${isOpen ? 'translate-x-0' : 'invisible translate-x-full'
                     }`}
             >
                 <button
                     onClick={() => setIsOpen(false)}
                     aria-label="Close menu"
-                    className="mb-8 self-end text-white transition-colors hover:text-lightblue-400"
+                    className="-mr-2 mb-6 self-end p-2 text-white transition-colors hover:text-gold"
                 >
                     <X size={28} />
                 </button>
 
-                <div className="flex flex-col gap-6 overflow-y-auto px-2">
+                <div className="flex flex-col gap-3 overflow-y-auto px-2">
                     {NAV_LINKS.map(({ name, href, icon: Icon }) => {
                         const isActive = active === href;
                         return (
                             <button
                                 key={name}
                                 onClick={() => scrollTo(href)}
-                                className={`cursor-pointer flex items-center gap-3 text-left text-lg font-medium transition-colors ${isActive ? 'text-white' : 'text-gray-400 hover:text-white'
+                                className={`cursor-pointer flex items-center gap-3 py-1.5 text-left text-lg font-medium transition-colors ${isActive ? 'text-white' : 'text-gray-400 hover:text-white'
                                     }`}
                             >
                                 <Icon className="h-5 w-5" />

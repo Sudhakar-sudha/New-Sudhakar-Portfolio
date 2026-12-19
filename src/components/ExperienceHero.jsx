@@ -1,6 +1,9 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { motion } from "framer-motion";
 import { Globe } from "lucide-react";
+
+// Three.js scene is loaded on its own, after the page is up
+const DotWave = lazy(() => import("./DotWave"));
 
 // const tags = [
 //   { name: "React", delay: 0.2, top: "55%", left: "25%" },
@@ -33,26 +36,31 @@ const getPosition = (pos) => {
 
 const ExperienceHero = () => {
   return (
-    <section className="relative flex flex-col items-center justify-center min-h-[100vh] sm:h-screen bg-white overflow-hidden px-4 sm:px-6">
+    <section className="relative flex flex-col items-center justify-center min-h-[100vh] sm:h-screen overflow-hidden px-4 sm:px-6">
       {/* Background Gradient */}
       {/* <div className="absolute inset-0 bg-gradient-to-b from-white via-lightblue-50 to-lightblue-100" /> */}
 
       {/* Central Glow */}
       {/* <div className="absolute w-[400px] sm:w-[600px] md:w-[700px] h-[400px] sm:h-[600px] md:h-[700px] rounded-full bg-lightblue-400/20 blur-3xl" /> */}
 
+      {/* Rolling dot field (Three.js) */}
+      <Suspense fallback={null}>
+        <DotWave className="top-1/3" opacity={0.28} />
+      </Suspense>
+
       {/* Animated Rings */}
       <motion.div
-        className="absolute w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] border border-lightblue-300/60 rounded-full"
+        className="absolute w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] border border-line rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
       />
       <motion.div
-        className="absolute w-[200px] sm:w-[300px] md:w-[350px] h-[200px] sm:h-[300px] md:h-[350px] border border-lightblue-400/70 rounded-full"
+        className="absolute w-[200px] sm:w-[300px] md:w-[350px] h-[200px] sm:h-[300px] md:h-[350px] border border-gray-300/70 rounded-full"
         animate={{ rotate: -360 }}
         transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
       />
       <motion.div
-        className="absolute w-[120px] sm:w-[180px] md:w-[200px] h-[120px] sm:h-[180px] md:h-[200px] border border-lightblue-500/80 rounded-full flex items-center justify-center"
+        className="absolute w-[120px] sm:w-[180px] md:w-[200px] h-[120px] sm:h-[180px] md:h-[200px] border border-gold/50 rounded-full flex items-center justify-center"
         animate={{ rotate: 360 }}
         transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
       ></motion.div>
@@ -72,7 +80,7 @@ const ExperienceHero = () => {
       {tags.map((tag, index) => (
         <motion.div
           key={index}
-          className="absolute bg-white/80 text-darkblue-800 text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-lightblue-300 backdrop-blur-md shadow-[0_0_10px_rgba(14,165,233,0.2)] hover:shadow-[0_0_15px_rgba(14,165,233,0.5)] transition-all"
+          className="absolute bg-white text-darkblue-800 text-xs sm:text-sm md:text-base font-medium px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-line transition-colors hover:border-royal"
           style={{
             top: getPosition(tag.top),
             left: getPosition(tag.left),
@@ -81,11 +89,11 @@ const ExperienceHero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{
             opacity: 1,
-            y: [0, -10, 0],
+            y: [0, -6, 0],
           }}
           transition={{
             delay: tag.delay,
-            duration: 4,
+            duration: 6,
             repeat: Infinity,
             repeatType: "reverse",
           }}
@@ -102,10 +110,10 @@ const ExperienceHero = () => {
         transition={{ duration: 1 }}
       >
         <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-darkblue-800 tracking-tight leading-tight">
-          <span className="text-darkblue-500">1+</span> YEAR OF <br /> EXPERIENCE IN
+          <span className="text-gold">1+</span> YEAR OF <br /> EXPERIENCE IN
         </h1>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-600 mt-3">
-          FULL STACK DEVELOPER
+          FULL STACK DEVELOPMENT
         </h2>
       </motion.div>
     </section>
