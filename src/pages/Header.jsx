@@ -19,7 +19,7 @@ const fadeUp = (delay = 0) => ({
 });
 
 const ROLES = [
-    'Full Stack Developer',
+    'Senior Full Stack Engineer',
     'React / React Native',
     'Next.js',
     'Flask / FastAPI',

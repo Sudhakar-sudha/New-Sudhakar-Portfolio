@@ -78,7 +78,7 @@ const Footer = () => {
             Sudhakar
           </h2>
           <p className="text-gray-400 leading-relaxed text-sm md:text-base">
-            <span className="text-ivory font-medium">Full Stack Developer</span> from Sivakasi, building web and mobile
+            <span className="text-ivory font-medium">Senior Full Stack Engineer</span> from Sivakasi, building web and mobile
             apps with React, React Native, Node.js and the MERN stack for startups,
             local businesses and students.
           </p>

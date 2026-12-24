@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { EASE } from "../lib/motion";
-import { Code, Server, Terminal, Database, Wrench, Cloud } from "lucide-react";
+import { Code, Server, Terminal, Database, Wrench, Cloud, Bot, Network, BrainCircuit } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
@@ -77,7 +77,40 @@ const skillCategories = [
       { name: "MongoDB Atlas", tier: "daily" },
       { name: "Cloudinary", tier: "daily" },
       { name: "Vercel", tier: "comfortable" },
+      { name: "Hostinger Deployment", tier: "comfortable" },
       { name: "Docker", tier: "learning" },
+    ],
+  },
+  {
+    title: "AI Tools",
+    icon: Bot,
+    description:
+      "AI coding assistants I work with to plan, build, review and debug faster.",
+    skills: [
+      { name: "Claude", tier: "daily" },
+      { name: "Antigravity", tier: "daily" },
+      { name: "Codex", tier: "daily" },
+    ],
+  },
+  {
+    title: "AI Integration",
+    icon: Network,
+    description:
+      "Connecting AI models to real tools and to your own documents and data.",
+    skills: [
+      { name: "MCP (Model Context Protocol)", tier: "comfortable" },
+      { name: "RAG (Retrieval-Augmented Generation)", tier: "comfortable" },
+    ],
+  },
+  {
+    title: "Machine Learning",
+    icon: BrainCircuit,
+    description:
+      "Preparing data, then training and testing models with Python in the cloud.",
+    skills: [
+      { name: "Python Machine Learning", tier: "comfortable" },
+      { name: "Google Colab", tier: "comfortable" },
+      { name: "Model Training", tier: "comfortable" },
     ],
   },
 ];

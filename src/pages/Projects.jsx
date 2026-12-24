@@ -12,6 +12,15 @@ import { Globe } from "lucide-react";
 
 const projects = [
   {
+    id: 10,
+    title: "Kalyana Azhaipu",
+    description:
+      "Interactive digital wedding invitations with six animated themes, shared with guests as one WhatsApp link.",
+    tech: ["React", "MongoDB"],
+    demo: "https://invitationsforall.vercel.app/",
+    image: "https://res.cloudinary.com/dlfan4caj/image/upload/v1798126555/kalyana-azhaipu_atiprs.jpg",
+  },
+  {
     id: 1,
     title: "Evol Chat Application",
     description:

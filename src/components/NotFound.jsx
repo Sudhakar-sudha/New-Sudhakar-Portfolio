@@ -108,7 +108,7 @@ const NotFound = () => {
         {/* Footer note */}
         <motion.div {...fadeUp(0.55)} className="mt-14 border-t border-line pt-6">
           <p className="text-sm text-slate">
-            <span className="font-semibold text-navy">Sudhakar</span> · Full Stack Developer &amp; Freelancer
+            <span className="font-semibold text-navy">Sudhakar</span> · Senior Full Stack Engineer &amp; Freelancer
           </p>
           <p className="mt-1 text-xs text-gray-500">Lost on the web, but never lost in code.</p>
         </motion.div>

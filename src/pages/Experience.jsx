@@ -15,8 +15,8 @@ import { Briefcase, Code, Laptop, GraduationCap } from "lucide-react";
 const experiences = [
   {
     id: 1,
-    role: "Full Stack Developer",
-    company: "AIIM Tech Software Solutions",
+    role: "Senior Full Stack Engineer",
+    company: "AiimTech Software Systems",
     duration: "9th June 2025 – Present",
     current: true,
     description:
@@ -31,7 +31,7 @@ const experiences = [
     duration: "17th Dec 2024 – Present",
     current: true,
     description:
-      "Freelancing as a Full Stack Developer and Technical Mentor, contributing to live and academic projects while guiding students through project development, hands-on training, and technical doubt resolution in Java, React, Node.js, MongoDB, and Python.",
+      "Freelancing as a Full Stack Engineer and Technical Mentor, contributing to live and academic projects while guiding students through project development, hands-on training, and technical doubt resolution in Java, React, Node.js, MongoDB, and Python.",
     icon: Laptop,
     tone: "text-lightblue-500 bg-lightblue-100",
   },

@@ -26,7 +26,7 @@ import { EASE } from '../lib/motion';
 
 const FACTS = [
   { icon: MapPin, label: 'Based in', value: 'Sivakasi, Tamil Nadu' },
-  { icon: Building2, label: 'Working at', value: 'AIIM Tech Software Solutions' },
+  { icon: Building2, label: 'Working at', value: 'AiimTech Software Systems' },
   { icon: Layers, label: 'Core stack', value: 'MERN Stack & React Native' },
 ];
 
@@ -56,9 +56,9 @@ const STEPS = [
 ];
 
 const STATS = [
-  { to: 5, suffix: '+', label: 'Live Projects' },
-  { to: 1, suffix: '+', label: 'Years Experience' },
-  { to: 5, suffix: '+', label: 'Students Guided' },
+  { to: 7, suffix: '+', label: 'Live Projects' },
+  { to: 2, suffix: '+', label: 'Years Experience' },
+  { to: 10, suffix: '+', label: 'Students Guided' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -126,7 +126,7 @@ const Aboutus = () => {
             <div className="overflow-hidden">
               <img
                 src="./sudhakar.png"
-                alt="Sudhakar, Full Stack Developer"
+                alt="Sudhakar, Senior Full Stack Engineer"
                 loading="lazy"
                 className="h-full w-full object-contain"
               />
@@ -153,12 +153,12 @@ const Aboutus = () => {
               className="mt-6 space-y-4 text-base leading-relaxed text-darkblue-700/80 md:text-lg"
             >
               <p>
-                I’m <strong className="font-semibold text-darkblue-800">Sudhakar</strong>, a Full Stack Developer and
+                I’m <strong className="font-semibold text-darkblue-800">Sudhakar</strong>, a Senior Full Stack Engineer and
                 freelancer from <strong className="font-semibold text-darkblue-800">Sivakasi</strong>. I build web and
                 mobile applications that are fast, scalable and easy to use.
               </p>
               <p>
-                At <strong className="font-semibold text-darkblue-800">AIIM Tech Software Solutions</strong> I work on
+                At <strong className="font-semibold text-darkblue-800">AiimTech Software Systems</strong> I work on
                 the <strong className="font-semibold text-darkblue-800">MERN Stack</strong> and{' '}
                 <strong className="font-semibold text-darkblue-800">React Native</strong>. Outside work, I help college
                 students and startups with real projects and practical mentoring.

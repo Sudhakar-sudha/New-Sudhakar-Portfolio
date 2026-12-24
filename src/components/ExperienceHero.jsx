@@ -110,7 +110,7 @@ const ExperienceHero = () => {
         transition={{ duration: 1 }}
       >
         <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-darkblue-800 tracking-tight leading-tight">
-          <span className="text-gold">1+</span> YEAR OF <br /> EXPERIENCE IN
+          <span className="text-gold">2+</span> YEARS OF <br /> EXPERIENCE IN
         </h1>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-600 mt-3">
           FULL STACK DEVELOPMENT
